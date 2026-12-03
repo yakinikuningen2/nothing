@@ -12,12 +12,24 @@
   <meta name="description" content="ここには何もありません。たぶん。暗闇に隠された実績を探す、音のないブラウザゲーム。">
   <title>何もありません。</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23888880'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=without-points">
+  <link rel="stylesheet" href="style.css?v=wave3">
   <script src="config.js" defer></script>
-  <script src="discoveries.js?v=without-points" defer></script>
-  <script src="core.js?v=without-points" defer></script>
-  <script src="discoveries-ui.js?v=without-points" defer></script>
-  <script src="app.js?v=without-points" defer></script>
+  <script src="achievement-pack.js?v=wave3" defer></script>
+  <script src="achievement-wave2.js?v=wave3" defer></script>
+  <script src="achievement-wave3.js?v=wave3" defer></script>
+  <script src="shape-recognition.js?v=wave3" defer></script>
+  <script src="glyph-templates.js?v=wave3" defer></script>
+  <script src="symbol-templates.js?v=wave3" defer></script>
+  <script src="glyph-recognition.js?v=wave3" defer></script>
+  <script src="extended-input.js?v=wave3" defer></script>
+  <script src="discoveries.js?v=wave3" defer></script>
+  <script src="core.js?v=wave3" defer></script>
+  <script src="figure-features.js?v=wave3" defer></script>
+  <script src="play.js?v=wave3" defer></script>
+  <script src="play-ui.js?v=wave3" defer></script>
+  <script src="online.js?v=wave3" defer></script>
+  <script src="online-ui.js?v=wave3" defer></script>
+  <script src="app.js?v=wave3" defer></script>
 </head>
 <body>
   <main id="world" aria-label="暗闇のプレイ領域" tabindex="0">
@@ -36,13 +48,12 @@
     <button id="invisible-button" class="invisible-button" aria-label="かすかな角の印の内側"></button>
     <footer class="footbar">
       <nav aria-label="ゲームメニュー">
+        <button id="online-open" aria-label="オンライン記録を開く" title="オンライン"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><ellipse cx="10" cy="10" rx="3" ry="7"/><path d="M3 10h14"/></svg></button>
         <button data-open="achievements" aria-label="実績を開く" title="実績"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="4" width="12" height="12" rx="1"/><path d="M7 8h6M7 12h4"/></svg></button>
         <button data-open="results" aria-label="結果を開く" title="結果"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16h12M6 12V8m4 4V4m4 8V6"/></svg></button>
         <button data-open="settings" aria-label="設定を開く" title="設定"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="1.5"/><path d="M10 2v3m0 10v3M2 10h3m10 0h3"/></svg></button>
       </nav>
     </footer>
-    <div id="hold-ring" aria-hidden="true"></div>
-    <div id="trace" aria-hidden="true"></div>
   </main>
   <div id="toast-region" aria-label="実績通知" aria-live="polite"></div>
   <p id="status" class="status" role="status"></p>
@@ -50,7 +61,7 @@
     <div class="panel-head"><h2 id="panel-title">実績</h2><button class="close" id="close-panel" aria-label="閉じる">×</button></div>
     <div id="panel-content"></div>
   </dialog>
-  <dialog id="detail" aria-labelledby="detail-title"><div class="detail-inner"><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-body"></p><p id="detail-hint" class="hint"></p><div class="button-row"><button id="show-hint" class="button">ヒントを見る</button><button id="close-detail" class="button">閉じる</button></div></div></dialog>
-  <dialog id="touch-keys" aria-label="キー操作"><div class="detail-inner"><div class="keyboard"><button data-virtual-key="ArrowUp">↑</button><button data-virtual-key="ArrowDown">↓</button><button data-virtual-key="ArrowLeft">←</button><button data-virtual-key="ArrowRight">→</button><button data-virtual-key="b">B</button><button data-virtual-key="a">A</button><button data-virtual-key="Escape">Esc</button><button data-virtual-key="selectAll">すべて選択</button><button data-virtual-key="undo">元に戻す</button></div><div class="button-row"><button id="close-keys" class="button">閉じる</button></div></div></dialog>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="detail-inner"><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-body"></p><p id="detail-hint" class="hint"></p><div class="button-row"><button id="favorite-achievement" class="button" aria-pressed="false">&#x304a;&#x6c17;&#x306b;&#x5165;&#x308a;&#x306b;&#x767b;&#x9332;</button><button id="show-hint" class="button">ヒントを見る</button><button id="close-detail" class="button">閉じる</button></div></div></dialog>
+  <dialog id="online-panel" aria-labelledby="online-title"><div class="panel-head"><h2 id="online-title">オンライン</h2><button id="close-online" class="close" aria-label="オンラインを閉じる">×</button></div><div class="online-inner"><p id="sync-status" class="setting-note" role="status">未接続</p><div class="button-row online-tabs"><button class="button" data-online-view="stats">解除率</button><button class="button" data-online-view="points">ポイント順位</button><button class="button" data-online-view="count">実績数順位</button><button class="button" data-online-view="me">自分の記録</button><button class="button" id="online-retry">同期を再試行</button></div><div id="online-content"></div></div></dialog>
 </body>
 </html>

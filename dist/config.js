@@ -1,2 +1,2 @@
-// 開発中は未解除の実績名と達成方法も表示する。公開仕様へ戻すときはfalseにする。
-window.NothingConfig = Object.freeze({ developmentMode: true });
+// 未解除の隠し実績は通常表示では条件を伏せる。開発確認時だけtrueにする。
+window.NothingConfig = Object.freeze({ developmentMode: false });

@@ -1,5 +1,6 @@
 (function(root){
   'use strict';
+  const S=typeof module!=='undefined'&&module.exports?require('./shape-recognition.js'):root.NothingShapes;
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
   // Equal arc-length sampling avoids a slow corner or a fast edge biasing shape tests.
   function resample(points,step=6){
@@ -18,28 +19,8 @@
     let far=0,index=0;for(let i=1;i<points.length-1;i++){const d=segmentDistance(points[i],points[0],points.at(-1));if(d>far){far=d;index=i;}}
     return far>tolerance?[...simplify(points.slice(0,index+1),tolerance).slice(0,-1),...simplify(points.slice(index),tolerance)]:[points[0],points.at(-1)];
   }
-  function shapes(raw){
-    if(raw.length<3||raw.length>3000||raw.some(p=>!Number.isFinite(p.x)||!Number.isFinite(p.y)))return [];
-    let rawLength=0;const span=Math.max(...raw.map(p=>p.x))-Math.min(...raw.map(p=>p.x))+Math.max(...raw.map(p=>p.y))-Math.min(...raw.map(p=>p.y));
-    for(let i=1;i<raw.length;i++){rawLength+=distance(raw[i-1],raw[i]);if(rawLength>span*8)return [];}
-    const p=resample(raw);if(p.length<20)return [];
-    const xs=p.map(v=>v.x),ys=p.map(v=>v.y),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys),size=Math.max(w,h);
-    if(Math.min(w,h)<75||distance(p[0],p.at(-1))>size*.18)return [];
-    const cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
-    const radii=p.map(q=>Math.hypot(q.x-cx,q.y-cy)),radius=radii.reduce((a,b)=>a+b,0)/p.length;
-    let angle=0,absolute=0,path=0;
-    for(let i=1;i<p.length;i++){let d=Math.atan2(p[i].y-cy,p[i].x-cx)-Math.atan2(p[i-1].y-cy,p[i-1].x-cx);d=Math.atan2(Math.sin(d),Math.cos(d));angle+=d;absolute+=Math.abs(d);path+=distance(p[i],p[i-1]);}
-    const error=Math.sqrt(radii.reduce((s,r)=>s+(r-radius)**2,0)/p.length)/radius;
-    const circle=w/h>.72&&w/h<1.39&&error<.105&&Math.abs(angle)>Math.PI*1.8&&Math.abs(angle)<Math.PI*2.3&&absolute<Math.PI*2.5&&path/(Math.PI*2*radius)>.85&&path/(Math.PI*2*radius)<1.18;
-    // Split the closed polygon at its furthest vertex, then simplify each open half.
-    let far=1;for(let i=2;i<p.length;i++)if(distance(p[0],p[i])>distance(p[0],p[far]))far=i;
-    let vertices=[...simplify(p.slice(0,far+1),size*.065).slice(0,-1),...simplify(p.slice(far),size*.065).slice(0,-1)];
-    let changed=true;while(changed&&vertices.length>3){changed=false;for(let i=0;i<vertices.length;i++)if(segmentDistance(vertices[i],vertices[(i+vertices.length-1)%vertices.length],vertices[(i+1)%vertices.length])<size*.08){vertices.splice(i,1);changed=true;break;}}
-    let triangle=false;
-    if(vertices.length===3){const [a,b,c]=vertices,area=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2,edges=[distance(a,b),distance(b,c),distance(c,a)],perimeter=edges.reduce((a,b)=>a+b,0);triangle=area>w*h*.3&&Math.min(...edges)>size*.3&&path/perimeter<1.18&&p.every(q=>Math.min(segmentDistance(q,a,b),segmentDistance(q,b,c),segmentDistance(q,c,a))<size*.07);}
-    return circle?['circle']:triangle?['triangle']:[];
-  }
-  function cornerAt(x,y,w,h){return (x<w*.15||x>w*.85)&&(y<h*.15||y>h*.85)?(x<w/2?0:1)+(y<h/2?0:2):-1;}
+  function shapes(raw){return S.recognize(raw);}
+  function cornerAt(x,y,w,h){return (x<=w*.1||x>=w*.9)&&(y<=h*.1||y>=h*.9)?(x<w/2?0:1)+(y<h/2?0:2):-1;}
   // Deterministic schedule; positions depend only on the appearance number.
   function dotAt(activeMs,w,h){const slot=Math.floor(activeMs/18000),phase=activeMs%18000;return {visible:phase>=12000&&phase<15500,slot,x:w*(.18+((slot*73+29)%100)/100*.64),y:h*(.22+((slot*47+61)%100)/100*.48)};}
   function createTracker({emit,has=()=>false,getWalk=()=>0,setWalk=()=>{}}){
