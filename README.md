@@ -4,7 +4,7 @@
 
 ## 起動
 
-Node.js 24で `node server.cjs` を実行し、http://127.0.0.1:4173/ を開きます。配信ファイルはルートの `dist/` です。既存Vercelへの公開とオンライン設定は [ONLINE_SETUP.md](ONLINE_SETUP.md) を参照してください。今回の変更はまだ本番へデプロイしていません。
+Node.js 24で `node server.cjs` を実行し、http://127.0.0.1:4173/ を開きます。配信ファイルはルートの `dist/` です。既存Vercelへの公開とオンライン設定は [ONLINE_SETUP.md](ONLINE_SETUP.md) を参照してください。今回の変更はまだ本番へデプロイしていません。Supabaseの作成済みプロジェクト向けに、SQL Editorで1回実行する [supabase/setup.sql](supabase/setup.sql) と権限確認用 [supabase/verify.sql](supabase/verify.sql) を用意しています。
 
 ## 遊び方
 
@@ -71,6 +71,6 @@ npm run test:e2e
 
 PowerShellでは必要に応じ `npm.cmd` / `npx.cmd` を使います。checkはNode・Vitest・型・カタログ整合性を含みます。E2EはPC Chromium、Pixel 7相当Chromium、iPhone相当WebKitです。Edgeを加える場合は `PW_EDGE=1` を設定します。実行結果と限界は [QA.md](QA.md)、手順は [QUALITY.md](QUALITY.md)、開発ルールは [AGENTS.md](AGENTS.md) に記載しています。
 
-実績を追加する際は定義・実際の判定・保存互換テスト・解法表を更新します。適用済みSQLは編集せず、`npm run catalog -- --migration=YYYYMMDDNNNN` で次の版を生成してください。
+実績を追加する際は定義・実際の判定・保存互換テスト・解法表を更新します。適用済みSQLは編集せず、`npm run catalog -- --migration=YYYYMMDDNNNN` で次の版を生成し、npm run db:setupで初期導入用SQLも更新してください。
 
 オンライン障害でもローカルプレイを継続します。配点はサーバーの順位専用で、通常画面・通知・共有文には出しません。Xはユーザー操作で投稿画面を開くだけです。位置情報・カメラ・マイクの権限は要求しません。

@@ -17,9 +17,9 @@ PowerShellではnpm.cmd / npx.cmdを使えます。Edge追加は `$env:PW_EDGE='
 | 検査 | 対象 |
 | --- | --- |
 | Node 105件 | 保存・通知・設定・全画面・既存イベント配線 |
-| Vitest 718件 | 全228定義・入力条件・境界値・図形・保存・API・同期・SQL |
+| Vitest 726件 | 全228定義・入力条件・境界値・図形・保存・API・同期・SQL |
 | 型 | strictな契約・新規入力検証・累計保存DTO |
-| カタログとビルド | 228実績と最新SQL・静的出力の整合性 |
+| カタログとビルド | 228実績と最新SQL・初期導入SQL・静的出力の整合性 |
 | E2E 標準144件 | PC Chromium・Pixel 7相当Chromium・iPhone相当WebKit、各48件 |
 | E2E Edge込み192件 | 上記とインストール済みEdge、各48件 |
 
@@ -30,6 +30,8 @@ types/contracts.tsをstrictで検査し、lib/validation.jsはJSDocと@ts-check�
 ## DB・API
 
 PGliteで全SQLマイグレーションを実行します。Supabase固有のauth部分だけをテスト用に用意し、一意制約・RLS・サービス専用RPC・共有レート制限・解除率・同順位・旧実績の除外・無効化履歴の保存を検査します。
+
+新規導入用supabase/setup.sqlは全マイグレーションから自動生成し、checkで一致を検査します。自動GRANTなしの環境でSQL全文を実行し、PUBLIC経由の権限漏れ、RLS、サーバーRPC、既存データがある場合の再実行停止、verify.sqlもテストします。
 
 HTTP境界ではAuthとDBをモック化し、認証なし・偽トークン・他人のID・未知実績・ポイントや検証フラグの偽装・表示名・Origin・429・秘密鍵漏えいを検査します。実サービスの秘密鍵は不要です。PythonバックエンドがないためpytestやダミーAPIは追加しません。
 

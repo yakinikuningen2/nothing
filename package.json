@@ -10,7 +10,9 @@
     "typecheck": "tsc -p tsconfig.json",
     "catalog": "node scripts/catalog.cjs",
     "catalog:check": "node scripts/catalog.cjs --check",
-    "check": "npm run catalog:check && npm run typecheck && npm test",
+    "db:setup": "node scripts/supabase-setup.cjs",
+    "db:setup:check": "node scripts/supabase-setup.cjs --check",
+    "check": "npm run catalog:check && npm run db:setup:check && npm run typecheck && npm test",
     "build": "node scripts/build.cjs",
     "start": "node server.cjs"
   },

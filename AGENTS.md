@@ -17,7 +17,7 @@
 - 文字認識のテストは本番テンプレートだけでなく、独立した小さな手書き筆跡を実際のマウス・タッチ入力で確認する。
 
 - 既存のJavaScriptを全面的にTypeScriptへ移行しない。純粋な判定はDOMから分離し、新規の境界には型と入力検証を付ける。
-- 実績追加・無効化は `dist/core.js`、`dist/achievement-pack.js`、`lib/catalog.js` を起点にする。純粋な入力判定は `dist/play.js`、図形認識は `dist/shape-recognition.js`。適用済みSQLを書き換えず `npm run catalog -- --migration=YYYYMMDDNNNN` で次のカタログを生成し、`npm run catalog:check` で不一致を検出する。
+- 実績追加・無効化は `dist/core.js`、`dist/achievement-pack.js`、`lib/catalog.js` を起点にする。純粋な入力判定は `dist/play.js`、図形認識は `dist/shape-recognition.js`。適用済みSQLを書き換えず `npm run catalog -- --migration=YYYYMMDDNNNN` で次のカタログを生成し、`npm run catalog:check` で不一致を検出する。SQLを追加・更新したら npm run db:setup で初期導入用supabase/setup.sqlも再生成する。
 - 第2弾の定義は `dist/achievement-wave2.js`、判定は `dist/extended-input.js`。文字・記号は `glyph-templates.js` と `glyph-recognition.js` に集約する。数字・アルファベットを図形の種類数へ混ぜない。複数筆は最後の筆から3秒で確定し、操作中・非表示中に部分文字を勝手に確定しない。
 - 二筆のXは例外として、既存バツと `glyph-recognition.js` の `crossGlyph` を共有し、2本目を離した時点で両方解除する。Xとバツに異なる許容誤差を設けて片方だけ失敗する状態を復活させない。＋・V字・平行線・端で接するだけの線は除外する。
 - 必須チェックは `npm run check`。既存Nodeテスト、Vitest、型チェック、カタログ整合性を実行する。
