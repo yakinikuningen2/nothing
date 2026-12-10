@@ -17,11 +17,11 @@ PowerShellではnpm.cmd / npx.cmdを使えます。Edge追加は `$env:PW_EDGE='
 | 検査 | 対象 |
 | --- | --- |
 | Node 105件 | 保存・通知・設定・全画面・既存イベント配線 |
-| Vitest 726件 | 全228定義・入力条件・境界値・図形・保存・API・同期・SQL |
+| Vitest 731件 | 全228定義・入力条件・境界値・図形・保存・API・同期・SQL |
 | 型 | strictな契約・新規入力検証・累計保存DTO |
 | カタログとビルド | 228実績と最新SQL・初期導入SQL・静的出力の整合性 |
-| E2E 標準144件 | PC Chromium・Pixel 7相当Chromium・iPhone相当WebKit、各48件 |
-| E2E Edge込み192件 | 上記とインストール済みEdge、各48件 |
+| E2E 標準153件 | PC Chromium・Pixel 7相当Chromium・iPhone相当WebKit、各51件 |
+| E2E Edge込み204件 | 上記とインストール済みEdge、各51件 |
 
 ## 型・保存
 
@@ -45,8 +45,10 @@ HTTP境界ではAuthとDBをモック化し、認証なし・偽トークン・�
 
 scripts/e2e.cjsは認証情報を読み込まない専用サーバーを起動・終了します。オンライン成功・失敗はルートモックで再現し、本番DBや本番セーブへ接続しません。成果物はplaywright-report/とtest-results/に保存し、Git対象外です。
 
+npm run online:checkは公開先とローカルファイル・公開設定を照合する手動の読み取り診断です。匿名登録・実績送信を行いません。外部サービスへ接続するためCIのcheckやE2Eには含めません。
+
 ## CIと限界
 
-.github/workflows/quality.ymlはpush・pull_requestでNode.js 24、npm ci、check、build、Chromium/WebKit導入、標準144件のE2Eを実行します。権限はcontents:readのみ、失敗成果物は7日保存します。
+.github/workflows/quality.ymlはpush・pull_requestでNode.js 24、npm ci、check、build、Chromium/WebKit導入、標準153件のE2Eを実行します。権限はcontents:readのみ、失敗成果物は7日保存します。
 
-GitHub Actionsのリモート実行、本番Supabase・Vercel、物理iPhone Safari・Android Chromeは未確認です。順位は自己申告実績を含むベータ版です。
+公開先の設定応答・配信ソース・匿名Authの公開設定は読み取り確認済みです。GitHub Actionsのリモート実行、本番のログイン後の書き込み、物理iPhone Safari・Android Chromeは未確認です。順位は自己申告実績を含むベータ版です。

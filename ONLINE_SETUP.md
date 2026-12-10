@@ -2,7 +2,7 @@
 
 フロントエンドは既存のHTML・CSS・JavaScriptです。現行228実績のID、保存キー、通知、共有文を使用します。ポイントはオンライン順位のためのサーバー専用配点で、従来のゲーム内ポイント制度は復活させていません。
 
-対象プロジェクトは、作成済みの [pqjskvflelcmbphgmgnx](https://supabase.com/dashboard/project/pqjskvflelcmbphgmgnx) です。接続先と公開キーを.env.exampleへ記入しました。アプリはVercelの環境変数から読み込み、設定完了後だけ/api/configでURLと公開キーをブラウザへ返します。秘密鍵をソースへ記載する必要はありません。本番SQLの実行、秘密鍵の取得・登録、本番デプロイはこの作業では行っていません。
+対象プロジェクトは、作成済みの [pqjskvflelcmbphgmgnx](https://supabase.com/dashboard/project/pqjskvflelcmbphgmgnx) です。接続先と公開キーを.env.exampleへ記入しました。アプリはVercelの環境変数から読み込み、設定完了後だけ/api/configでURLと公開キーをブラウザへ返します。秘密鍵をソースへ記載する必要はありません。SQL・環境変数設定・デプロイは所有者が実施済みです。2026年12月10日の読み取り調査で公開設定の正常応答を確認しました。今回の文字付き導線の追加はローカル修正で、別途新しいコミットのデプロイが必要です。
 
 ## 1. Supabaseで行う操作
 
@@ -100,6 +100,8 @@ config以外は `Authorization: Bearer <access_token>` が必要です。書き�
 - localStorageはOrigin単位です。旧ChatGPT Sitesや`file:`のデータをVercelのブラウザコードから直接読むことはできません。この移行は同じVercel Originに保存されている既存データが対象です。
 
 ## 8. デプロイ後の確認と切り分け
+
+画面への入口は下部の地球アイコンに加え、実績一覧の「オンライン記録」、結果の「ランキング・実績比較・プロフィール」です。実績比較は全体の解除率とこのブラウザの解除状況を並べます。調査結果と公開先のコード確認方法は [ONLINE_DIAGNOSIS.md](ONLINE_DIAGNOSIS.md) を参照してください。
 
 1. https://nothing-black-gamma.vercel.app/api/config を開き、enabled=true、urlが今回のSupabase URL、publishableKeyが今回の公開キーになっていることを確認します。秘密鍵やソルトは返しません。
 2. ゲーム画面で一度操作し、オンライン画面を開いて同期します。オンライン画面を見るだけではプレイヤー登録しません。SupabaseのAuthentication → Usersに匿名ユーザー、Table Editor → playersに1行ができることを確認します。

@@ -89,3 +89,6 @@ html,body,body *,body *::before,body *::after{cursor:default!important}
 #world{height:var(--view-height,100dvh);min-height:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#game-title{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}dialog{touch-action:auto;-webkit-user-select:text;user-select:text}
 .achievement-category{display:block;margin-top:5px;color:#969c8d;font-size:12px}
 .filters #archive-search{flex:1 1 160px;min-width:0;max-width:100%;min-height:44px;background:#10120e;border:1px solid #49513c;color:#bdbbb5;padding:8px 12px;font:inherit}.filters #archive-order{width:auto;max-width:100%;min-height:44px}#favorite-achievement[aria-pressed=true]{border-color:#86916f;color:#c6ceba}
+.online-own{text-align:right}.online-links{margin-top:24px}.online-tabs [aria-pressed=true]{border-color:#818976;color:#d0d2c7}#online-content h3{font-weight:400;font-size:18px;margin:0 0 16px}.online-stat>span{min-width:0;overflow-wrap:anywhere}
+/* Keep dialogs inside a shrinking viewport before the resize handler runs. */
+dialog{max-height:calc(min(var(--view-height,100dvh),100dvh) - 32px)}

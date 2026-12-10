@@ -12,7 +12,7 @@
   <meta name="description" content="ここには何もありません。たぶん。暗闇に隠された実績を探す、音のないブラウザゲーム。">
   <title>何もありません。</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23888880'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=wave3">
+  <link rel="stylesheet" href="style.css?v=online-2">
   <script src="config.js" defer></script>
   <script src="achievement-pack.js?v=wave3" defer></script>
   <script src="achievement-wave2.js?v=wave3" defer></script>
@@ -28,8 +28,8 @@
   <script src="play.js?v=wave3" defer></script>
   <script src="play-ui.js?v=wave3" defer></script>
   <script src="online.js?v=wave3" defer></script>
-  <script src="online-ui.js?v=wave3" defer></script>
-  <script src="app.js?v=wave3" defer></script>
+  <script src="online-ui.js?v=online-2" defer></script>
+  <script src="app.js?v=online-2" defer></script>
 </head>
 <body>
   <main id="world" aria-label="暗闇のプレイ領域" tabindex="0">
@@ -62,6 +62,6 @@
     <div id="panel-content"></div>
   </dialog>
   <dialog id="detail" aria-labelledby="detail-title"><div class="detail-inner"><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2><p id="detail-body"></p><p id="detail-hint" class="hint"></p><div class="button-row"><button id="favorite-achievement" class="button" aria-pressed="false">&#x304a;&#x6c17;&#x306b;&#x5165;&#x308a;&#x306b;&#x767b;&#x9332;</button><button id="show-hint" class="button">ヒントを見る</button><button id="close-detail" class="button">閉じる</button></div></div></dialog>
-  <dialog id="online-panel" aria-labelledby="online-title"><div class="panel-head"><h2 id="online-title">オンライン</h2><button id="close-online" class="close" aria-label="オンラインを閉じる">×</button></div><div class="online-inner"><p id="sync-status" class="setting-note" role="status">未接続</p><div class="button-row online-tabs"><button class="button" data-online-view="stats">解除率</button><button class="button" data-online-view="points">ポイント順位</button><button class="button" data-online-view="count">実績数順位</button><button class="button" data-online-view="me">自分の記録</button><button class="button" id="online-retry">同期を再試行</button></div><div id="online-content"></div></div></dialog>
+  <dialog id="online-panel" aria-labelledby="online-title"><div class="panel-head"><h2 id="online-title">オンライン</h2><button id="close-online" class="close" aria-label="オンラインを閉じる">×</button></div><div class="online-inner"><p id="sync-status" class="setting-note" role="status">未接続</p><div class="button-row online-tabs"><button class="button" data-online-view="stats" aria-pressed="true">実績比較</button><button class="button" data-online-view="points" aria-pressed="false">ポイント順位</button><button class="button" data-online-view="count" aria-pressed="false">実績数順位</button><button class="button" data-online-view="me" aria-pressed="false">プロフィール</button><button class="button" id="online-retry">同期を再試行</button></div><div id="online-content"></div></div></dialog>
 </body>
 </html>
